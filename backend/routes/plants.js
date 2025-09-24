@@ -5,13 +5,13 @@ const { getFileUrl } = require('../config/aws');
 const router = express.Router();
 const bucketName = process.env.S3_BUCKET;
 
-// Get all plants
+// Get all plants 
 router.get('/', async (req, res) => {
   console.log('Request received at /plants');
   try {
     const db = await connectDB();
     const plants = await db.collection('plants').find().toArray();
-
+    
     if (plants.length === 0) {
       return res.status(404).json({ message: 'No plants found' });
     }
