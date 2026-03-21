@@ -7,7 +7,7 @@ class ApiService {
   // Backend API base URL
   /// Fetches the list of plants from the backend API
   Future<List<Plant>> fetchPlants() async {
-    try {
+    try { 
       final response = await http.get(Uri.parse('$baseUrl/plants')).timeout(
             const Duration(seconds: 20), // Timeout after 10 seconds
           );
